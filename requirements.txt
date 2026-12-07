@@ -1,6 +1,9 @@
 aiogram>=3.4.0
 discord.py>=2.5.0,<3.0
-yt-dlp[curl-cffi]==2026.10.26
+# [default] pulls in yt-dlp-ejs, the solver scripts for YouTube's JS challenge.
+yt-dlp[default,curl-cffi]==2026.12.06
+# JavaScript runtime yt-dlp needs for YouTube; without it Shorts expose no video formats.
+deno==2.9.8
 ffmpeg-python>=0.2.0
 python-dotenv>=1.0.1
 aiofiles>=23.2.1
