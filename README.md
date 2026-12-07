@@ -38,14 +38,25 @@ sensible defaults.
 | `DISCORD_ALLOWED_CHANNEL_IDS` | Comma-separated Discord channel IDs where the bot responds. Empty = server channels are ignored |
 | `DISCORD_ALLOW_DMS` | Allow the Discord bot in direct messages (`true` by default) |
 | `MAX_DOWNLOAD_MB` | Maximum file size. Keep `50` for regular Telegram bots |
-| `YTDLP_COOKIES_FILE` | Optional. Path to a cookies file for Instagram posts that need a login |
+| `YTDLP_COOKIES_FILE` | Optional. Path to a cookies file for YouTube or Instagram when they require a login |
 
-**Instagram cookies (optional).** If some Instagram posts fail to download, export
-your browser cookies in Netscape format to `secrets/cookies.txt` and add this to `.env`:
+**Cookies (optional).** If YouTube answers with "Sign in to confirm you're not a bot"
+(common on VPS IP addresses) or some Instagram posts fail, export browser cookies in
+Netscape format to `secrets/cookies.txt` and add this to `.env`:
 
 ```
 YTDLP_COOKIES_FILE=/app/secrets/cookies.txt
 ```
+
+One file can hold cookies for several sites. For YouTube, follow yt-dlp's
+[exporting YouTube cookies](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies)
+guide (private window, spare account) so the session is not rotated right after
+export. Never commit this file; `secrets/` is ignored by git and Docker.
+
+**YouTube needs a JavaScript runtime.** yt-dlp solves YouTube's player challenge with
+[deno](https://deno.com), installed from `requirements.txt`. Without it, Shorts fail with
+"Only images are available for download". When YouTube changes the challenge, update
+`yt-dlp` to the latest release.
 
 ## Running without Docker
 
